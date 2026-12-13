@@ -6,9 +6,12 @@ Use Python classes for the domain model and `uv` for dependencies. The first
 provider is Polza.ai through the OpenAI Responses API.
 
 For [Task 001](../tasks/Task001.md), load the API key, base URL, and model
-from `.env` at startup and pass them to the agent. Keeping file access outside
-the agent lets us add a JSON file for multiple model profiles later. Secrets
-stay in `.env` and out of Git.
+from `.env` at startup. Startup code uses the key and base URL to configure
+the client with `max_retries=0`, then calls `Agent(model, client)`. Passing
+the client into the constructor (dependency injection) keeps configuration
+outside the agent and lets tests supply a fake client without network calls.
+Keeping file access separate also leaves room for JSON model profiles later.
+Secrets stay in `.env` and out of Git.
 
 ## One agent can run several independent sessions
 
@@ -23,6 +26,10 @@ We chose three classes (Option C in the original discussion).
 For example, two sessions can use the same developer agent. One discusses
 authentication and the other discusses storage. Each sees only its own history.
 This is why the reusable agent has no conversation history of its own.
+
+For Task 001, `Session(agent)` creates a fresh `Conversation()` in its
+constructor (Option A). Callers can share the agent without accidentally
+sharing a conversation.
 
 ### How a text turn works
 
@@ -54,3 +61,22 @@ The model requests actions through tools. Strike's Python code creates and
 manages sessions and can enforce limits on nesting, concurrency, time, and
 token use. These capabilities are future work. Task 001 needs one session
 and a plain text chat loop.
+
+## Task 001 — messages, configuration changes and failures
+
+- Keep messages as dictionaries with `role` and `content` so they can be
+  sent directly as text input. Revisit a Message class if messages need
+  behavior of their own.
+- Restart Strike to change the model, base URL or API key. A restart starts
+  an empty conversation and avoids sending old history to a new provider.
+- Session builds a temporary list with the new user message. Only append
+  both messages to Conversation after receiving a complete, nonempty text
+  reply. This prevents a repeated question from appearing twice after a
+  failed attempt.
+- Set `max_retries=0` on the SDK client so retries are explicit. On request
+  failure or an unusable reply, show a short error without credentials and
+  return to the prompt. The user can retry manually.
+- `Agent.generate()` returns usable text or raises `AgentError` (Option C).
+  This lets the terminal handle request failures and unusable replies
+  without knowing SDK exception types. Session can let the exception
+  propagate before committing the turn.

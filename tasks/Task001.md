@@ -1,28 +1,26 @@
 Task 001
-[in progress]
+[done]
 
 # Build a terminal chat that remembers earlier turns
 
 Use Polza.ai through the OpenAI Responses API. Start with one text conversation
 in memory. Tools, child sessions, saved chats, and JSON model profiles come later.
 
-## Handoff
+## Outcome
 
-We agreed on the responsibilities of `Agent`, `Conversation`, and `Session`.
-See [the design decisions](../docs/decisions.md) for the reasoning and the
-future supervisor model. The design discussion is complete. Project setup
-and Python implementation have not started.
+The user implemented the terminal chat and reported a successful live
+test with Qwen. See [setup](../docs/install.md), [design decisions](../docs/decisions.md)
+and [project updates](../docs/update.md).
 
-**Resume here.** Walk through two turns on paper with the user. Show what
-`Conversation` holds after each turn, then help the user write that class
-first. Provide snippets in chat. The user wants to write the Python code.
+Offline checks with the saved code verified that the follow-up request
+includes the first user message and assistant reply. After an incomplete
+reply, a manual retry sent the same history without duplicating the question.
+Two sessions sharing an agent kept independent histories. Blank input,
+`/quit`, EOF and Ctrl+C caused no extra requests.
 
-## Open questions
-
-- Should messages start as dictionaries with `role` and `content`, or have
-  their own `Message` class?
-- The user wants to change the model, base URL, and API key. Which changes
-  should be possible during a session, and what happens to existing history?
+Startup checks covered missing and blank settings, disabled retries and
+client cleanup. Agent checks covered timeouts, unusable replies and
+preservation of valid text formatting.
 
 ## Completion criteria
 
