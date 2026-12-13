@@ -49,6 +49,13 @@ If a request fails, type the message again to retry. Strike keeps only
 successful turns. Exit with `/quit`, Ctrl+D at an empty prompt or Ctrl+C.
 Restart to load changed settings and begin with empty history.
 
+## Planned features
+
+The current chat needs only the three settings above. [Tool calling and
+search](../tasks/Task002.md), [JSON profiles and model switching](../tasks/Task003.md)
+and [usage and cost reporting](../tasks/Task004.md) are planned. No additional
+packages, search keys or JSON files are needed for the current version.
+
 ## Check history offline
 
 To try conversation history locally without credentials, start Python
