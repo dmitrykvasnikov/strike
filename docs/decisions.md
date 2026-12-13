@@ -45,6 +45,20 @@ describes a stateless endpoint. It does not support `previous_response_id`,
 request. For the first chat loop, send the full history and keep it only
 until the program exits.
 
+## Planned work
+
+The current release supports one model per process and text chat. The
+following tasks describe goals. Their design questions remain open.
+
+| Task | What changes for the user |
+| --- | --- |
+| [002 — Tool calling](../tasks/Task002.md) | Read and write workspace files and search the web. |
+| [003 — Model profiles](../tasks/Task003.md) | Configure models in JSON and switch inside Strike. |
+| [004 — Usage and cost](../tasks/Task004.md) | See token counts and costs per turn and across a session. |
+
+One turn may eventually involve several model requests. Keep that
+distinction in mind when designing tool calls and cost reporting.
+
 ## Future direction — hierarchical supervision
 
 The hierarchy belongs to **sessions**. A supervisor session can start child

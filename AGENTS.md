@@ -21,6 +21,9 @@ reason for each design choice, define unfamiliar terms, and give small Python
 snippets the user can type and understand. Explain any required tools, why
 they are needed, and how to install and use them.
 
+The user knows Haskell well. Use Haskell analogies when they help explain
+Python concepts or design choices. Point out where the analogy breaks down.
+
 - Only write or edit application code in `src/` when the user explicitly asks
   you to do so. Otherwise, provide code in chat.
 - Only install tools or dependencies when the user explicitly requests it. Otherwise
