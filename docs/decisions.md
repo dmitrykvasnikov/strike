@@ -98,3 +98,23 @@ and a plain text chat loop.
   This lets the terminal handle request failures and unusable replies
   without knowing SDK exception types. Session can let the exception
   propagate before committing the turn.
+
+## Task 002 — generation results
+
+We chose a domain dataclass `Generation` (Option C) with `text: str` and
+`calls: list[ToolCall]`. A single model response can contain both. The
+agent will translate SDK objects into these records so the session can
+handle pending calls without depending on SDK types. This will replace
+the text-only return type of `Agent.generate()` from Task 001.
+
+## Task 002 — workspace
+
+We chose a `Workspace(root)` class (Option B). The user selects the root
+once. The model supplies a relative path to `read_file(path)`. Keeping
+path checks in Workspace lets future file operations share the same rules.
+
+## Task 002 — file tool errors
+
+`Workspace` raises Python filesystem and decoding errors. `Tools.read_file()`
+translates them to `ToolError` with a controlled message so local paths stay
+out of model input. Exception chaining preserves the cause for local debugging.

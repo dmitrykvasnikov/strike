@@ -1,5 +1,5 @@
 Task 002
-[created]
+[in progress]
 
 # Let Strike read and write files and search the web
 
@@ -20,6 +20,26 @@ Repeat until the model answers or a configured limit stops the turn.
 describes stateless requests. Decide how to represent call records alongside
 text messages and which records to retain after a turn. Keep the agent
 reusable and isolate each session's pending calls.
+
+## Handoff
+
+Reproduced the failure offline with a fake client and a temporary workspace.
+A completed `read_file` call for `notes.txt` with empty text raised
+`Generation returned no text!`. A plain text reply passed. No reader ran.
+
+Defined `ToolCall` and `Generation(text, calls)` (Option C) in `src/agent.py`.
+Verified construction with text alone, calls alone and both together.
+`Agent.generate()` now builds a generation. Session rejects pending calls
+until execution is implemented. All five offline tests in `tests/test_chat.py`
+pass, including preservation of two calls in order. Run them with
+`PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v`.
+Implemented `Workspace.read_file(path: str)` with a 64 KiB byte limit and
+UTF-8 decoding. `Tools.read_file()` translates six failure cases to
+`ToolError` and preserves the original cause. All 15 tests pass.
+Next, validate JSON arguments and dispatch only known tools in `Tools.execute()`.
+Before Session integration, address special files, path changes between
+validation and opening, and secret policy (a dummy `.env.local` was readable).
+History retention remains open.
 
 ## Options to compare
 
